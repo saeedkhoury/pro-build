@@ -13,7 +13,8 @@
    - Keyword research and a content plan: `marketing-skills:content-strategy`, or `claude-seo:seo-plan` and `claude-seo:seo-cluster` if installed.
    - Audit and fix: `ecc:seo`, `marketing-skills:seo-audit` or `claude-seo:seo-audit`.
    - Pages that rank: `marketing-skills:programmatic-seo` (for template pages at scale) and `marketing-skills:competitor-profiling` (for comparison pages).
-   - AI search visibility (ChatGPT, Perplexity, AI Overviews): `marketing-skills:ai-seo`.
+   - AI search visibility (GEO: ChatGPT, Perplexity, Google AI Overviews): `claude-seo:seo-geo` for AI crawler access, structured data and quotable answers, and `marketing-skills:ai-seo` for improvements. Write down 5–10 **target questions** customers ask AI assistants; stage 9 checks whether you're cited for them.
+   - **Baseline for tracking:** take a `claude-seo:seo-drift` baseline of the key pages at launch, and record the starting Search Console numbers, so stage 9 can measure change.
    - Local businesses: `claude-seo:seo-local` if installed.
    - Submit the sitemap to Google Search Console and Bing Webmaster Tools. The user signs in; you prepare the steps.
 5. **Analytics funnel, if analytics applies** (stage 2's table). `marketing-skills:analytics` and `marketing-skills:conversion-tracking`. With the chosen tool (PostHog: `posthog:building-a-dashboard`), build a funnel from visit to sign-up to activation to paid. If analytics is N/A, define the manual proxy you'll track instead (for example, enquiries or orders per week).

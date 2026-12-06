@@ -23,7 +23,7 @@ Announce at start: `Using pro-build v2. Stage <n>: <department>.`
 3. **Factory** (stage 4): repository, `CLAUDE.md`, README, CI/CD, environments and services.
 4. **MVP** (stage 5): build milestone M1 from `02-plan.md`, run the convergence check until nothing in M1 is missing, demo it, then grow feature by feature. Every pull request gets a **dual review**: Claude reviews and Codex inspects (`references/cross-review.md`). Large features can use **spec-kit mode** (`references/spec-kit.md`) when it's enabled. In Claude Code the spec-kit commands are hyphenated project skills: `/speckit-specify` → `/speckit-clarify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-analyze` → `/speckit-implement` ⇄ `/speckit-converge`, all on a `feat/<name>` branch and still ending in a pull request and your approval.
 5. **Ship** (stages 6–7): QA and security evidence for one exact build, then a protected, staged release. Mobile apps follow the app-store path in `07-release.md`.
-6. **Sell and grow** (stages 8–9): go-to-market, then weekly operating reviews with SLO and DORA metrics. DevOps depth (reliability targets, delivery metrics, infrastructure as code, containers, always-on watching, paging) is in `references/devops.md`.
+6. **Sell and grow** (stages 8–9): go-to-market, then weekly operating reviews with SLO and DORA metrics, the **bug queue** and **search visibility** (Google rankings and AI-search citations). DevOps depth (reliability targets, delivery metrics, infrastructure as code, containers, always-on watching, paging) is in `references/devops.md`.
 
 `references/project-kit.md` lists every file a project gets and which stage creates it.
 
@@ -39,6 +39,7 @@ Announce at start: `Using pro-build v2. Stage <n>: <department>.`
 | `/pro-build release` | Run Release (stage 7) for what is merged |
 | `/pro-build launch` | Run Go-to-Market (stage 8) |
 | `/pro-build review` | Run the weekly Operate & Grow review (stage 9) |
+| `/pro-build bugs` | Run the bug-triage loop now: collect new errors and reports, rank them, and propose fix pull requests (`references/departments/05-engineering.md` → Bug-triage loop) |
 
 ## Project types: the best way to build each kind of thing
 

@@ -1,5 +1,9 @@
 claude-seo:seo-audit
+claude-seo:seo-bing
 claude-seo:seo-cluster
+claude-seo:seo-drift
+claude-seo:seo-geo
+claude-seo:seo-google
 claude-seo:seo-local
 claude-seo:seo-plan
 claude-seo:seo-technical
@@ -8,6 +12,7 @@ claudex-loop:codex-build
 cloudflare:frameworks-on-cloudflare
 cloudflare:wrangler
 ecc:accessibility
+ecc:agent-introspection-debugging
 ecc:android-clean-architecture
 ecc:api-design
 ecc:architecture-decision-records

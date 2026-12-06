@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.12.0 (2026-12-06)
+
+**A standing bug-triage loop, and SEO and AI-search tracking after launch.**
+- **Bug-triage loop** (stage 5, with the new `/pro-build bugs` command): collects new and regressed errors from the error monitor, scheduled-check issues, uptime incidents, crash reports, support, store reviews and SEO regressions. It runs at the start of every session from stage 5, in the daily AI watch report, in the weekly review, and on demand. Bugs are ranked S1–S4 (S1: incident runbook and a hotfix now; S2: before features) and recorded in a new **Bug queue** in BUILD-STATE (`B-…`). Each fix: root cause, a **failing test that reproduces it**, a fix branch, the Claude + Codex dual review, a merge only on the user's yes, then verification that the error stopped and stays gone for 7 days. Production is never changed unattended (rule 15).
+- **Search visibility** (stage 9, step 3d, for public websites): Google and Bing numbers (`claude-seo:seo-google`, `claude-seo:seo-bing`), a monthly GEO check (`claude-seo:seo-geo`, `marketing-skills:ai-seo`) with a spot-check of the target AI questions in ChatGPT, Perplexity and Google AI Overviews, and SEO drift against the launch baseline (`claude-seo:seo-drift`), whose regressions become bugs. Stage 8 records the target questions and the baseline. Stage 6 check 9 adds `claude-seo:seo-geo` and drift.
+- 124 skills are wired in (5 added, all verified as installed), and the gate checklists, BUILD-STATE template, README and banner are updated.
+- Checker rules and scenarios **S35** (bug triage) and **S36** (weekly search visibility), both passing.
+
 ## 2.11.0 (2026-11-24)
 
 **Claude + Codex check each other (claudex-loop).**

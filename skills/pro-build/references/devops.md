@@ -74,7 +74,7 @@ Three layers, from the most to the least essential:
    - **Reporting only:** `issues: write` on this repository, plus the one approved alert destination (a webhook or the paging integration's event key).
    - Nothing else: no `contents: write`, no deploy or cloud write credentials.
    On failure it opens an issue and sends the alert.
-3. **A scheduled AI watch** (optional): a Claude Code routine (`/schedule`) that reads errors, uptime and analytics once a day and writes a short health report (new errors, SLO burn, unusual metrics, overdue backups or restore tests). It's read-only by construction: no deploy or write tools. Its only output is the report to the user, through its routine's normal result or the one approved alert destination. It may suggest a hotfix, but never acts. Creating the routine is level B; any credentials it needs are read-only.
+3. **A scheduled AI watch** (optional): a Claude Code routine (`/schedule`) that reads errors, uptime and analytics once a day and writes a short health report (new and regressed errors ranked by users affected, as input to the bug-triage loop in stage 5; SLO burn; unusual metrics; overdue backups or restore tests). It's read-only by construction: no deploy or write tools. Its only output is the report to the user, through its routine's normal result or the one approved alert destination. It may suggest a hotfix, but never acts. Creating the routine is level B; any credentials it needs are read-only.
 
 Record each layer as set up, not set up, or N/A in `04-platform.md`.
 

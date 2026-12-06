@@ -91,6 +91,15 @@ The full list of services, with chosen, alternative and N/A decisions, lives in 
 |---|---|---|---|---|---|---|---|
 | D-001 | | web / ios / android | | #12 (2026-11-17 10:00), #13 (…) | | | healthy / rolled back / halted / hotfixed / failed (I-…) |
 
+## Bug queue
+| ID | Source | First seen | Users affected | Severity (S1–S4) | Status | Fix PR | Verified |
+|---|---|---|---|---|---|---|---|
+| B-001 | sentry link / CI issue / support / store review / SEO drift | | | | open / fixing / in review / released / verified / reopened | #… | resolved in release, no events for 7 days |
+
+## Search visibility (public websites)
+- Baseline: <date> · seo-drift baseline <yes/no> · Search Console: clicks <n>, impressions <n>, average position <n>
+- Target AI questions: <5–10 questions> · cited in: ChatGPT <y/n> · Perplexity <y/n> · AI Overviews <y/n> (last checked <date>)
+
 ## Incident log
 | ID | SEV | Started | Recovered | Caused by deployment | Cause | Review |
 |---|---|---|---|---|---|---|

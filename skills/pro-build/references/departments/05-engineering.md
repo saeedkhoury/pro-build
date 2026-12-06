@@ -35,6 +35,38 @@ For each cycle:
 
 One feature per session. Offer `ecc:save-session` at the end.
 
+## Bug-triage loop
+
+Bugs are tracked all the time, and fixed through the same safe path as features. **Nothing is fixed in production unattended** (operating rule 15): the agent prepares each fix, and you approve the merge.
+
+**When it runs:**
+- At the start of every `/pro-build` session from stage 5 on: a short list of what's new since the last session.
+- In the daily AI watch report, if that layer is set up (`references/devops.md` §4): a ranked list of new and regressed bugs.
+- In the weekly review (stage 9), in full.
+- Any time with `/pro-build bugs`.
+
+**1. Collect** from every source that applies: the error monitor (Sentry by default: new, regressed and high-volume issues; `sentry:sentry-debug-issue`), issues opened by the scheduled CI check, uptime incidents, mobile crash reports, support messages and user reports, store reviews, and SEO regressions from the weekly search-visibility check (stage 9).
+
+**2. Triage.** Merge duplicates, then give each bug a severity:
+
+| Severity | Meaning | Response |
+|:--|:--|:--|
+| **S1** | Down, data at risk, security, or payments broken | Incident runbook (stage 4) and a **Hotfix** release (stage 7), now |
+| **S2** | A core flow is broken for many users | Fix this week, ahead of features |
+| **S3** | A side flow is broken, or there's a workaround | Into the backlog, ranked by users affected |
+| **S4** | Cosmetic | Batch with related work |
+
+Record each bug in `BUILD-STATE.md` → **Bug queue**: an ID (`B-…`), the source link, first seen, users affected, severity, status and the fix pull request.
+
+**3. Fix**, one bug per branch (`fix/<slug>`):
+- Find the root cause first (`sentry:sentry-debug-issue`, `ecc:agent-introspection-debugging` for unclear causes).
+- **Reproduce it with a failing test**, then fix it with `ecc:orch-fix-defect`. The test stays, so the bug can't come back silently.
+- Open a pull request with the dual review (`references/cross-review.md` §2). Merging is your explicit yes (level B), and it deploys to staging only. It reaches production in the next release, or as a Hotfix for S1.
+
+**4. Verify after release:** the issue stops occurring (mark it resolved in that release in the error monitor), and it hasn't come back after 7 days. If it regresses, reopen the same `B-…` entry, with severity one level higher.
+
+Never close a bug without evidence (a passing regression test and no new events), and never hide errors to make the numbers look better.
+
 ## Gate: per feature
 
 - [ ] Acceptance criteria are met and shown (tests, screenshots or a preview URL)

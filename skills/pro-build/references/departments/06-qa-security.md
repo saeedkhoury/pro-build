@@ -56,7 +56,7 @@
 | 6. Release exposure audit (REA `audit-release-exposure`; see `references/reverse-engineering.md`). Without REA: manual `*.map` and secret checks on the build output | Required | Required | Optional |
 | 7. Accessibility, WCAG 2.2 AA (`ecc:accessibility`) | Required (UI) | Changed UI | Optional |
 | 8. Performance: Core Web Vitals and API latency (`ecc:production-audit`) | Required | Optional | Optional |
-| 9. SEO and AI-search readiness (`ecc:seo`, `claude-seo:seo-audit`, `marketing-skills:ai-seo`) | Required (public sites) | Changed pages | Optional |
+| 9. SEO and AI-search readiness (`ecc:seo`, `claude-seo:seo-audit`, `claude-seo:seo-geo`, `marketing-skills:ai-seo`; after launch, `claude-seo:seo-drift` against the baseline) | Required (public sites) | Changed pages | Optional |
 | 10. Coverage at the project target (`ecc:test-coverage`) | Required | Required | Optional |
 | 11. Privacy and legal (policy, terms, cookies, data export and deletion), drafted for user review | Required when personal data or payments exist | If data use changed | Optional |
 | 12. Backups and restore (stateful products): last restore test within 90 days | Required | Optional | Optional |

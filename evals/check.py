@@ -172,7 +172,13 @@ def main():
                                 ("READY TO BUILD", (SKILL_DIR / "references/departments/02-engineering-leadership.md").read_text(), "02"),
                                 ("references/cross-review.md", (SKILL_DIR / "references/departments/05-engineering.md").read_text(), "05"),
                                 ("A completed run is not an approval", (SKILL_DIR / "references/cross-review.md").read_text(), "cross-review"),
-                                ("single review", (SKILL_DIR / "references/cross-review.md").read_text(), "cross-review")]:
+                                ("single review", (SKILL_DIR / "references/cross-review.md").read_text(), "cross-review"),
+                                # Bug-triage loop and search visibility (v2.12.0)
+                                ("## Bug-triage loop", (SKILL_DIR / "references/departments/05-engineering.md").read_text(), "05"),
+                                ("Reproduce it with a failing test", (SKILL_DIR / "references/departments/05-engineering.md").read_text(), "05"),
+                                ("Search visibility", (SKILL_DIR / "references/departments/09-operate-grow.md").read_text(), "09"),
+                                ("claude-seo:seo-geo", (SKILL_DIR / "references/departments/09-operate-grow.md").read_text(), "09"),
+                                ("/pro-build bugs", skill, "SKILL")]:
         if needle not in where:
             errors.append(f"{name}: missing required rule text: {needle!r}")
 

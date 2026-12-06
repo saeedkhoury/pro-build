@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757?style=flat-square)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-2.11.0-7c3aed?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.12.0-7c3aed?style=flat-square)](CHANGELOG.md)
 [![Powered by ECC](https://img.shields.io/badge/powered%20by-ECC-0ea5e9?style=flat-square)](https://github.com/affaan-m/ECC)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-open%20standard-16a34a?style=flat-square)](#-works-with-your-ai-agent)
 
@@ -43,12 +43,12 @@ Instead of explaining that process in every prompt, you install it once and star
 
 ## 📦 What's inside
 
-**72 agents · 328 skills · 99 commands** from ECC, installed from the same marketplace, plus pro-build's own **11 departments**, **119 skills wired into the workflow** and **8 commands**.
+**72 agents · 328 skills · 99 commands** from ECC, installed from the same marketplace, plus pro-build's own **11 departments**, **124 skills wired into the workflow** and **9 commands**.
 
 | | 🤖 Agents | 🧩 Skills | ⌨️ Commands |
 |:--|--:|--:|--:|
-| **Built into pro-build** | **11** department agents (Kickoff + 10 departments), plus helper agents on 4 model tiers | **1** skill (`pro-build`) with **23** playbooks | **8** |
-| **Used by the workflow** | Helper agents for self-contained work: search, builds, reviews, audits | **119** named skills from 13 plugins, each checked by CI | Spec-kit and plugin commands when enabled |
+| **Built into pro-build** | **11** department agents (Kickoff + 10 departments), plus helper agents on 4 model tiers | **1** skill (`pro-build`) with **26** playbooks | **9** |
+| **Used by the workflow** | Helper agents for self-contained work: search, builds, reviews, audits | **124** named skills from 13 plugins, each checked by CI | Spec-kit and plugin commands when enabled |
 | **Comes with ECC** (same marketplace, required in Claude Code) | **72** | **328** | **99** |
 
 <sub>ECC counts are from the latest ECC at the time of writing; ECC is installed from its official repository, so you get whatever it has now. The department agents are roles the AI plays in your main session, each with its own playbook and gate; self-contained work goes to helper agents (subagents) on the cheapest model that does it well.</sub>
@@ -61,8 +61,8 @@ Instead of explaining that process in every prompt, you install it once and star
 | **Departments** (AI roles) | 11 | Kickoff plus 10 company departments. The AI plays each role in turn: discovery lead, founder advisor, Head of Product, CTO, Head of Design, platform engineer, engineering team, QA lead and security officer, release manager, Head of Growth, COO ([the company](#-the-company)) |
 | **Approval gates** | 11 | One per department. Four are CEO decisions: **Brief**, **Go / no-go**, **Production go**, **Launch go** |
 | **Helper agents** (model tiers) | 4 | Self-contained work goes to a helper agent on the cheapest model that does it well: Haiku, Sonnet, Opus, Fable (opt-in) ([model routing](#-smart-model-routing)) |
-| **Skills wired into the workflow** | 119 | Named by pro-build's playbooks, from 13 plugins: ECC 68, marketing 22, Vercel 6, Claude SEO 5, PostHog 4, Sentry 3, Stripe, Supabase, Cloudflare and claudex-loop 2 each, Figma, REA and Taste 1 each. CI checks every name against the real skill list ([toolkit](#-toolkit)) |
-| **pro-build commands** | 8 | Start, resume, status, jump to a stage, feature, release, launch, review ([usage](#-usage)) |
+| **Skills wired into the workflow** | 124 | Named by pro-build's playbooks, from 13 plugins: ECC 69, marketing 22, Claude SEO 9, Vercel 6, PostHog 4, Sentry 3, Stripe, Supabase, Cloudflare and claudex-loop 2 each, Figma, REA and Taste 1 each. CI checks every name against the real skill list ([toolkit](#-toolkit)) |
+| **pro-build commands** | 9 | Start, resume, status, jump to a stage, feature, release, launch, review, bugs ([usage](#-usage)) |
 | **Playbooks** | 26 | 10 department playbooks, 3 project-type playbooks (web, system, app) and 13 shared guides: Kickoff, authorization, **Claude + Codex cross-review**, **payments by country**, **App Store and Google Play rules**, DevOps, model routing, toolkit, spec-kit, reverse engineering, project kit, build state, other agents |
 | **Project types** | 3 | 🌐 Web · ⚙️ System · 📱 App, each with its default stack, quality bar and its own Kickoff questions |
 | **Tracks** | 4 | Startup · Product · Client site · Existing project ([tracks](#-tracks)) |
@@ -70,7 +70,7 @@ Instead of explaining that process in every prompt, you install it once and star
 | **Operating rules** | 16 | Always on: real gates, evidence over claims, test mode first, ask before assuming, nothing changes production unattended… |
 | **Authorization levels** | 3 | **A** the agent may do it · **B** only after your yes for that exact action · **C** only you ([who may do what](#who-may-do-what)) |
 | **AI agents supported** | 7 | Claude Code, Codex, Kimi Code, Gemini CLI, Grok Build, OpenCode, Cursor ([your AI agent](#-works-with-your-ai-agent)) |
-| **Eval scenarios** | 34 | Behavioural tests run in an isolated, read-only session, plus a structural checker on every push ([`evals/`](evals)) |
+| **Eval scenarios** | 36 | Behavioural tests run in an isolated, read-only session, plus a structural checker on every push ([`evals/`](evals)) |
 
 ---
 
@@ -327,6 +327,22 @@ With [claudex-loop](https://github.com/chaseai-yt/claudex-loop) and a signed-in 
 
 In Codex, the roles swap: Codex builds, and Claude reviews. Set `Dual review: risky only` in `BUILD-STATE.md` to save Codex credits.
 
+### 🐞 Bugs are tracked all the time, and fixed safely
+
+From stage 5 on, a **bug-triage loop** collects new errors from Sentry, scheduled checks, uptime alerts, crash reports, support messages, store reviews and SEO regressions. It runs at the start of every session, in the daily AI watch, in the weekly review, and whenever you type `/pro-build bugs`. Each bug gets a severity:
+
+| Severity | Example | Response |
+|:--|:--|:--|
+| **S1** | Site down, payments broken, data or security at risk | Incident runbook and a hotfix, now |
+| **S2** | A core flow broken for many users | Fixed this week, before new features |
+| **S3** / **S4** | A side flow, or cosmetic | Backlog, ranked by users affected |
+
+Every fix starts from a **failing test that reproduces the bug**, then goes through a fix branch, the Claude + Codex review, and your yes to merge. After release, pro-build checks the error has stopped and stays gone for 7 days. Nothing is changed in production unattended.
+
+### 🔎 SEO and AI search, measured every week
+
+After launch, the weekly review tracks **search visibility** for public websites: Google and Bing clicks, impressions, positions and indexed pages (`claude-seo:seo-google`, `claude-seo:seo-bing`); a monthly **GEO** check of AI crawler access, structured data and quotable pages (`claude-seo:seo-geo`, `marketing-skills:ai-seo`), plus a spot-check of whether ChatGPT, Perplexity and Google AI Overviews cite you for your target questions; and **SEO drift** against the launch baseline (`claude-seo:seo-drift`). Each regression becomes a bug in the bug queue.
+
 ### 📱 App Store and Google Play rules
 
 For mobile apps, [`app-stores.md`](skills/pro-build/references/app-stores.md) covers what gets apps rejected or blocked: developer accounts (personal or organization, D-U-N-S), Google's **12-tester, 14-day closed test** for new personal accounts, the current upload floors (**Xcode 26 and the iOS 26 SDK; target API 36**), in-app purchase rules, **account deletion**, Sign in with Apple, privacy labels and the Data safety form, user-generated content, and review notes with a demo account. Stage 6 runs its checklist, stage 7 prepares the store package, and you submit. Before each submission it re-checks the official pages, because the rules change every year.
@@ -347,7 +363,7 @@ For mobile apps, [`app-stores.md`](skills/pro-build/references/app-stores.md) co
 | 6 | **QA & Security** | QA lead + security officer | End-to-end, browser, accessibility, security, performance, coverage, privacy | No blocking findings |
 | 7 | **Release** | Release manager | Versioning, release notes, staging smoke test, rollback plan, canary watch | **Production go** |
 | 8 | **Go-to-Market** | Head of Growth | Positioning, landing page, pricing and paywall, SEO, funnel, emails, launch plan, live payments | **Launch go** |
-| 9 | **Operate & Grow** | COO / analyst | Weekly metrics, revenue and error review, retro, experiments, roadmap | Next cycle approved |
+| 9 | **Operate & Grow** | COO / analyst | Weekly metrics, revenue, **bug queue**, **search visibility** (Google and AI search), retro, experiments, roadmap | Next cycle approved |
 
 Each department has its own playbook in [`skills/pro-build/references/departments/`](skills/pro-build/references/departments), which Claude loads only when that stage starts.
 
@@ -458,6 +474,7 @@ Turn it on during Platform setup (stage 4) if `specify` is installed (`uv tool i
 | `/pro-build:pro-build release` | Staging, smoke tests, rollback plan, production go, canary watch |
 | `/pro-build:pro-build launch` | Run Go-to-Market |
 | `/pro-build:pro-build review` | The weekly operating review |
+| `/pro-build:pro-build bugs` | The bug-triage loop now: collect new errors and reports, rank them S1–S4, and propose fix pull requests |
 
 Or just ask: *"Let's build this like a real company."*
 
