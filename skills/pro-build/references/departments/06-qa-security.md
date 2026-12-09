@@ -50,8 +50,8 @@
 |:--|:--:|:--:|:--:|
 | 1. CI green on the SHA (lint, types, tests, build) | Required | Required | Required |
 | 2. End-to-end core flows (`ecc:e2e-testing`): sign-up, core value, payment, cancellation | Required | Required for changed flows | Smoke only |
-| 3. Real browser (`ecc:browser-qa`), desktop and mobile widths | Required | Required for changed pages | Optional |
-| 4. Security review (`ecc:security-scan`, `ecc:security-review`), plus Semgrep findings, for auth, payments, webhooks, input handling, RLS | Required | Required if auth, payments or data access changed | Required if security-relevant |
+| 3. Real browser (`ecc:browser-qa`), desktop and mobile widths, plus an `unslop-anything:unslop-anything` review of changed screens (UI that looks AI-generated, dead controls, silent failures) | Required | Required for changed pages | Optional |
+| 4. Security review (`ecc:security-scan`, `ecc:security-review`; for Major and Minor releases also a `claude-security:claude-security` scan of the release changes, and for Major releases `claude-security:attack-surface-analysis`), plus Semgrep findings, for auth, payments, webhooks, input handling, RLS | Required | Required if auth, payments or data access changed | Required if security-relevant |
 | 5. Secret scan of the repository and build output (see stage 4) | Required | Required | Required |
 | 6. Release exposure audit (REA `audit-release-exposure`; see `references/reverse-engineering.md`). Without REA: manual `*.map` and secret checks on the build output | Required | Required | Optional |
 | 7. Accessibility, WCAG 2.2 AA (`ecc:accessibility`) | Required (UI) | Changed UI | Optional |

@@ -20,7 +20,8 @@ SPECKIT_RE = re.compile(r"/speckit-([a-z]+)")
 SPECKIT_COMMANDS = {"constitution", "specify", "clarify", "plan", "checklist", "tasks", "analyze", "implement", "converge"}
 # Plugin prefixes treated as skill references (others such as "http:" are ignored).
 PLUGINS = {"ecc", "stripe", "posthog", "sentry", "supabase", "vercel", "semgrep", "marketing-skills",
-           "taste-skill", "claudex-loop", "cloudflare", "figma", "claude-seo", "rea"}
+           "taste-skill", "claudex-loop", "cloudflare", "figma", "claude-seo", "rea",
+           "claude-code-setup", "claude-security", "egm", "unslop-anything"}
 
 # Phrases that reintroduce contradictions found in review round 1 (PB-01, PB-06, PB-07).
 FORBIDDEN = [
@@ -178,7 +179,11 @@ def main():
                                 ("Reproduce it with a failing test", (SKILL_DIR / "references/departments/05-engineering.md").read_text(), "05"),
                                 ("Search visibility", (SKILL_DIR / "references/departments/09-operate-grow.md").read_text(), "09"),
                                 ("claude-seo:seo-geo", (SKILL_DIR / "references/departments/09-operate-grow.md").read_text(), "09"),
-                                ("/pro-build bugs", skill, "SKILL")]:
+                                ("/pro-build bugs", skill, "SKILL"),
+                                # Extra plugins (v2.13.0)
+                                ("toolprune=propose", (SKILL_DIR / "references/departments/04-platform-devops.md").read_text(), "04"),
+                                ("## Considered and not used", (SKILL_DIR / "references/toolkit.md").read_text(), "toolkit"),
+                                ("egm:egm-review", (SKILL_DIR / "references/cross-review.md").read_text(), "cross-review")]:
         if needle not in where:
             errors.append(f"{name}: missing required rule text: {needle!r}")
 

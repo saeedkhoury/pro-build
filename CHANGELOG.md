@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.13.0 (2026-12-09)
+
+**Quality and cost plugins, chosen to fit the workflow.**
+- **claude-code-setup** (stage 4, new step 17): recommends hooks, skills, MCP servers and subagents for the project's stack, added through a pull request.
+- **Claude Security** (stages 2 and 6): `claude-security:threat-model` at design time for products with accounts, payments or personal data; a `claude-security:claude-security` scan for Major and Minor releases and `claude-security:attack-surface-analysis` for Major ones, on top of ECC's per-PR security review.
+- **Elephant-Goldfish** (Google; stages 2 and 9): `egm:egm-review` is the fresh-context fallback when the Codex readiness review is blocked (still labelled same-provider), and `egm:egm-drift-report` runs monthly to compare the company docs with the code.
+- **unslop-anything** (formerly unslopovich; stages 3 and 6): reviews key screens for the AI-generated look, dead controls and silent failures; taste-skill still sets the direction.
+- **TokenEconomizer** (Microsoft; every session): repository facts, unused-tool proposals and a stuck-loop guard. Tool pruning is set to `propose`, because pro-build's later stages use tools that stay unused for weeks.
+- **Orca** (optional desktop app): documented for running parallel worktrees in stage 5; each still ends in one dual-reviewed pull request.
+- **claude-mem was considered and not used:** it would compete with `BUILD-STATE.md` and ECC's sessions as the project's memory. Recorded in the toolkit under "Considered and not used".
+- Fixed: the Vercel plugin (0.56.0) removed `vercel:nextjs` and `vercel:shadcn`; the playbooks now use `vercel:bootstrap`, `vercel:react-best-practices` and the official shadcn CLI. 129 skills from 17 plugins are wired in, all verified as installed.
+
 ## 2.12.0 (2026-12-06)
 
 **A standing bug-triage loop, and SEO and AI-search tracking after launch.**

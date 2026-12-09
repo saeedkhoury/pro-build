@@ -30,7 +30,7 @@ Two AI providers catch more than one. pro-build uses [claudex-loop](https://gith
 | ✅ **READY TO BUILD** | The reviewer returned **APPROVED** on the final plan | Stage 5 can start after your approval at the gate. Low-priority advice and the reviewer's stated limitations are listed |
 | ⏳ **NOT READY** | Findings are still open after the round limit, or the plan changed after approval | The open findings, our position on each, and the options: fix them, revise the scope, or override |
 | ⚠️ **UNREVIEWED** (your override) | You chose to build without an approved review | Recorded in `BUILD-STATE.md` → Approvals as an override. It's never called "approved" |
-| 🚫 **REVIEW BLOCKED** | Codex isn't installed or signed in, it's out of quota, or the result was malformed | Not an approval. Say what's missing. Offer to fix it, wait, run `ecc:council` as a **same-provider** review (labelled as such), or override |
+| 🚫 **REVIEW BLOCKED** | Codex isn't installed or signed in, it's out of quota, or the result was malformed | Not an approval. Say what's missing. Offer to fix it, wait, run a **same-provider** review (labelled as such): `egm:egm-review` on `02-plan.md` (Elephant-Goldfish: fresh-context reviewers with no access to our conversation), or `ecc:council` if EGM isn't installed; or override |
 
 A completed run is not an approval: only an **APPROVED** verdict on the final plan counts. Zero findings is valid, but it isn't proof that the plan is perfect: say so.
 

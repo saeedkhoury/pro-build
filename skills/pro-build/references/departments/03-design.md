@@ -10,7 +10,7 @@
 2. **Design system.** Use `ecc:design-system` to produce tokens (colour, type, spacing, radius, shadow, light and dark) and core components: buttons, inputs, forms, navigation, cards, modals, tables, empty and error states, and loading states.
 3. **Key screens.** Design the core flows from the PRD: landing or home, sign-up and onboarding, the main value screen, pricing, and settings and billing. Use Figma (`figma:figma-generate-design`) if the user works in Figma; otherwise build static HTML mockups.
 4. **Site structure for SEO** (public websites and apps): use `marketing-skills:site-architecture` for page hierarchy, URL structure, navigation and internal linking, so SEO is designed in rather than bolted on.
-5. **Review.** Check against `professional-web` and `ui-ux-pro-max` if installed, and `ecc:accessibility` for contrast, focus and target sizes.
+5. **Review.** Check against `professional-web` and `ui-ux-pro-max` if installed, and `ecc:accessibility` for contrast, focus and target sizes. Then run `unslop-anything:unslop-anything` in review mode on the key screens, to catch what makes a product look AI-generated (generic card grids, a stat row of unmeasured numbers, emoji as icons, a website squeezed into a phone app). `taste-skill` sets the direction; `unslop-anything` audits the result.
 
 Skip or shrink this stage only for headless systems, and say so.
 

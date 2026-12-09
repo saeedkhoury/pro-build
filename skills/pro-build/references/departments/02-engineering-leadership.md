@@ -13,7 +13,7 @@
    - Mobile: Expo (React Native) with the same backend.
    - Backend system: TypeScript or Python service, Postgres, Docker (`ecc:docker-patterns`).
 3. **Decision records.** Use `ecc:architecture-decision-records`: one record per major choice, in `docs/company/adr/`.
-4. **Security and privacy by design.** Data classification, auth model, secrets handling, personal-data handling and backups. Use `ecc:security-review` on the design itself.
+4. **Security and privacy by design.** Data classification, auth model, secrets handling, personal-data handling and backups. Use `ecc:security-review` on the design itself. For products with accounts, payments or personal data, also create the threat model with `claude-security:threat-model`, so later security scans check against it.
 5. **Independent review: once, at the end.** Don't review half a package. The independent review runs in step 11 on the complete package (PRD, roadmap, architecture and plan).
 6. **Cost estimate.** The monthly cost at 0, 100 and 1,000 users across hosting, database, email and monitoring.
 7. **Implementation plan.** Use `ecc:plan` with the PRD and architecture to write `docs/company/02-plan.md`:

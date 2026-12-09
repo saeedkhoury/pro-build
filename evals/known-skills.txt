@@ -1,3 +1,7 @@
+claude-code-setup:claude-automation-recommender
+claude-security:attack-surface-analysis
+claude-security:claude-security
+claude-security:threat-model
 claude-seo:seo-audit
 claude-seo:seo-bing
 claude-seo:seo-cluster
@@ -80,6 +84,8 @@ ecc:swiftui-patterns
 ecc:test-coverage
 ecc:vite-patterns
 ecc:vue-patterns
+egm:egm-drift-report
+egm:egm-review
 figma:figma-generate-design
 marketing-skills:ab-testing
 marketing-skills:ai-seo
@@ -116,9 +122,8 @@ stripe:stripe-docs
 supabase:supabase
 supabase:supabase-postgres-best-practices
 taste-skill:design-taste-frontend
+unslop-anything:unslop-anything
 vercel:bootstrap
 vercel:deployments-cicd
 vercel:env-vars
-vercel:nextjs
 vercel:react-best-practices
-vercel:shadcn

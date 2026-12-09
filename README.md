@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757?style=flat-square)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-2.12.0-7c3aed?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.13.0-7c3aed?style=flat-square)](CHANGELOG.md)
 [![Powered by ECC](https://img.shields.io/badge/powered%20by-ECC-0ea5e9?style=flat-square)](https://github.com/affaan-m/ECC)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-open%20standard-16a34a?style=flat-square)](#-works-with-your-ai-agent)
 
@@ -43,12 +43,12 @@ Instead of explaining that process in every prompt, you install it once and star
 
 ## 📦 What's inside
 
-**72 agents · 328 skills · 99 commands** from ECC, installed from the same marketplace, plus pro-build's own **11 departments**, **124 skills wired into the workflow** and **9 commands**.
+**72 agents · 328 skills · 99 commands** from ECC, installed from the same marketplace, plus pro-build's own **11 departments**, **129 skills wired into the workflow** and **9 commands**.
 
 | | 🤖 Agents | 🧩 Skills | ⌨️ Commands |
 |:--|--:|--:|--:|
 | **Built into pro-build** | **11** department agents (Kickoff + 10 departments), plus helper agents on 4 model tiers | **1** skill (`pro-build`) with **26** playbooks | **9** |
-| **Used by the workflow** | Helper agents for self-contained work: search, builds, reviews, audits | **124** named skills from 13 plugins, each checked by CI | Spec-kit and plugin commands when enabled |
+| **Used by the workflow** | Helper agents for self-contained work: search, builds, reviews, audits | **129** named skills from 17 plugins, each checked by CI | Spec-kit and plugin commands when enabled |
 | **Comes with ECC** (same marketplace, required in Claude Code) | **72** | **328** | **99** |
 
 <sub>ECC counts are from the latest ECC at the time of writing; ECC is installed from its official repository, so you get whatever it has now. The department agents are roles the AI plays in your main session, each with its own playbook and gate; self-contained work goes to helper agents (subagents) on the cheapest model that does it well.</sub>
@@ -61,7 +61,7 @@ Instead of explaining that process in every prompt, you install it once and star
 | **Departments** (AI roles) | 11 | Kickoff plus 10 company departments. The AI plays each role in turn: discovery lead, founder advisor, Head of Product, CTO, Head of Design, platform engineer, engineering team, QA lead and security officer, release manager, Head of Growth, COO ([the company](#-the-company)) |
 | **Approval gates** | 11 | One per department. Four are CEO decisions: **Brief**, **Go / no-go**, **Production go**, **Launch go** |
 | **Helper agents** (model tiers) | 4 | Self-contained work goes to a helper agent on the cheapest model that does it well: Haiku, Sonnet, Opus, Fable (opt-in) ([model routing](#-smart-model-routing)) |
-| **Skills wired into the workflow** | 124 | Named by pro-build's playbooks, from 13 plugins: ECC 69, marketing 22, Claude SEO 9, Vercel 6, PostHog 4, Sentry 3, Stripe, Supabase, Cloudflare and claudex-loop 2 each, Figma, REA and Taste 1 each. CI checks every name against the real skill list ([toolkit](#-toolkit)) |
+| **Skills wired into the workflow** | 129 | Named by pro-build's playbooks, from 17 plugins: ECC 69, marketing 22, Claude SEO 9, Vercel 4, PostHog 4, Sentry 3, Claude Security 3, Stripe, Supabase, Cloudflare, claudex-loop and Elephant-Goldfish 2 each, Figma, REA, Taste, unslop-anything and claude-code-setup 1 each. CI checks every name against the real skill list ([toolkit](#-toolkit)) |
 | **pro-build commands** | 9 | Start, resume, status, jump to a stage, feature, release, launch, review, bugs ([usage](#-usage)) |
 | **Playbooks** | 26 | 10 department playbooks, 3 project-type playbooks (web, system, app) and 13 shared guides: Kickoff, authorization, **Claude + Codex cross-review**, **payments by country**, **App Store and Google Play rules**, DevOps, model routing, toolkit, spec-kit, reverse engineering, project kit, build state, other agents |
 | **Project types** | 3 | 🌐 Web · ⚙️ System · 📱 App, each with its default stack, quality bar and its own Kickoff questions |
@@ -125,6 +125,22 @@ One marketplace gives you everything: **pro-build** plus **ECC** (72 agents, 328
 /plugin install posthog@claude-plugins-official
 /plugin install semgrep@claude-plugins-official
 ```
+
+**Recommended quality and cost plugins:**
+
+```text
+/plugin install claude-code-setup@claude-plugins-official
+/plugin install claude-security@claude-plugins-official
+/plugin marketplace add google/elephant-goldfish-model
+/plugin install egm@egm
+/plugin marketplace add erkamyaman/unslop-anything
+/plugin install unslop-anything@unslop-anything
+/plugin marketplace add microsoft/TokenEconomizer
+/plugin install tokeneconomizer@tokeneconomizer
+```
+
+Then, once, in Claude Code: `/tokeneconomizer:config set toolprune=propose` (so it suggests unused tools to hide instead of hiding them; pro-build's later stages need tools that sit unused for weeks).
+
 
 **3. Open a new session and found your company:**
 
@@ -343,6 +359,20 @@ Every fix starts from a **failing test that reproduces the bug**, then goes thro
 
 After launch, the weekly review tracks **search visibility** for public websites: Google and Bing clicks, impressions, positions and indexed pages (`claude-seo:seo-google`, `claude-seo:seo-bing`); a monthly **GEO** check of AI crawler access, structured data and quotable pages (`claude-seo:seo-geo`, `marketing-skills:ai-seo`), plus a spot-check of whether ChatGPT, Perplexity and Google AI Overviews cite you for your target questions; and **SEO drift** against the launch baseline (`claude-seo:seo-drift`). Each regression becomes a bug in the bug queue.
 
+### 🧩 Quality and cost plugins in the workflow
+
+Each one was checked against pro-build's stages before being added. Where two tools overlap, the table says which one leads.
+
+| Plugin | Where it works | Role (and what it doesn't replace) |
+|:--|:--|:--|
+| [claude-code-setup](https://github.com/anthropics/claude-plugins-official) (Anthropic) | Stage 4 | Recommends hooks, skills, MCP servers and subagents for your stack; added through a pull request, never a hook that changes production |
+| [Claude Security](https://github.com/anthropics/claude-plugins-official) (Anthropic) | Stages 2 and 6 | Threat model at design time; deep scans for Major and Minor releases, attack-surface analysis for Major. ECC's security review still runs on every pull request |
+| [Elephant-Goldfish](https://github.com/google/elephant-goldfish-model) (Google) | Stages 2 and 9 | Fresh-context reviewers when Codex isn't available (labelled same-provider, never "approved"), and a monthly docs-vs-code drift report. pro-build's Kickoff and PRD stay in charge of writing the plan |
+| [unslop-anything](https://github.com/erkamyaman/unslop-anything) (formerly unslopovich) | Stages 3 and 6 | Audits screens for the AI-generated look, dead controls and silent failures. taste-skill still sets the design direction |
+| [TokenEconomizer](https://github.com/microsoft/TokenEconomizer) (Microsoft) | Every session | Learns repository facts, proposes unused tools to drop (`toolprune=propose`), and stops stuck loops. pro-build's model routing still picks the model |
+| [Orca](https://github.com/stablyai/orca) (optional desktop app) | Stage 5 | Runs several agents in parallel git worktrees. Each worktree still ends in one pull request with the dual review and your yes |
+| claude-mem | Not used | It injects notes from old sessions; pro-build's memory is `BUILD-STATE.md` and the company docs in git, plus ECC's session save and resume, so the two would compete |
+
 ### 📱 App Store and Google Play rules
 
 For mobile apps, [`app-stores.md`](skills/pro-build/references/app-stores.md) covers what gets apps rejected or blocked: developer accounts (personal or organization, D-U-N-S), Google's **12-tester, 14-day closed test** for new personal accounts, the current upload floors (**Xcode 26 and the iOS 26 SDK; target API 36**), in-app purchase rules, **account deletion**, Sign in with Apple, privacy labels and the Data safety form, user-generated content, and review notes with a demo account. Stage 6 runs its checklist, stage 7 prepares the store package, and you submit. Before each submission it re-checks the official pages, because the rules change every year.
@@ -522,10 +552,14 @@ pro-build orchestrates other tools; it doesn't reinvent them.
 | **Deploys** | [Vercel](https://github.com/vercel/vercel-plugin) or [Cloudflare](https://github.com/cloudflare/skills) |
 | **Errors** | [Sentry](https://github.com/getsentry/plugin-claude) |
 | **Analytics and experiments** | [PostHog](https://github.com/PostHog/ai-plugin) |
-| **Security scanning** | [Semgrep](https://github.com/semgrep/mcp-marketplace) |
+| **Security scanning** | [Semgrep](https://github.com/semgrep/mcp-marketplace), and [Claude Security](https://github.com/anthropics/claude-plugins-official) for the threat model (stage 2) and deep scans with agents that challenge every finding (stage 6) |
 | **SEO** (optional) | [claude-seo](https://github.com/AgriciDaniel/claude-seo): audits, technical, local, clusters and AI search |
 | **Growth** | [marketingskills](https://github.com/coreyhaines31/marketingskills): 53 skills for conversion, pricing, launch, SEO and retention |
-| **Design taste** | [taste-skill](https://github.com/Leonxlnx/taste-skill) |
+| **Design taste** | [taste-skill](https://github.com/Leonxlnx/taste-skill) sets the direction; [unslop-anything](https://github.com/erkamyaman/unslop-anything) audits screens for the AI-generated look (stages 3 and 6) |
+| **Design review** | [Elephant-Goldfish](https://github.com/google/elephant-goldfish-model) by Google: fresh-context reviewers when Codex isn't available (stage 2), and monthly docs-vs-code drift reports (stage 9) |
+| **Project setup** | [claude-code-setup](https://github.com/anthropics/claude-plugins-official): recommends hooks, skills, MCP servers and subagents for your stack (stage 4) |
+| **Cost control** | [TokenEconomizer](https://github.com/microsoft/TokenEconomizer) by Microsoft: learns your repository's facts, proposes unused tools to drop, and stops stuck loops |
+| **Parallel agents** (optional) | [Orca](https://github.com/stablyai/orca): a desktop app that runs Claude Code and Codex side by side in separate git worktrees |
 | **Reverse engineering** (optional) | [REA](https://github.com/morluto/rea): competitor teardowns, a release exposure audit of your own build, release diffs, and projects with lost source |
 | **Spec-driven features** (optional) | [spec-kit](https://github.com/github/spec-kit) by GitHub: specify → clarify → plan → tasks → analyze → implement → converge |
 | **Cross-review** | [claudex-loop](https://github.com/chaseai-yt/claudex-loop) (Claude ⇄ Codex): readiness review of the plan, and Codex inspection of every pull request ([`cross-review.md`](skills/pro-build/references/cross-review.md)) |

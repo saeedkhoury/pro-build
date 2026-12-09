@@ -39,13 +39,21 @@ These plugins connect to hosted services; each needs the user to sign in once (r
 | PagerDuty or incident.io (paging and on-call) | 4, 9 | `/plugin install pagerduty@claude-plugins-official` or `incident-io@claude-plugins-official`; accounts are level C |
 | Datadog or Grafana (observability, optional) | 4, 9 | `/plugin install datadog@claude-plugins-official` or `grafana-cloud-mcp@claude-plugins-official` |
 | Uptime monitor (Better Stack, UptimeRobot, Checkly) | 4, 9 | A web account (level C); no plugin needed |
+| claude-code-setup (recommends hooks, skills, MCP servers and subagents for the project) | 4 | `/plugin install claude-code-setup@claude-plugins-official` |
+| claude-security (threat model, deep vulnerability scans with agents that challenge each finding) | 2, 6 | `/plugin install claude-security@claude-plugins-official` |
+| Elephant-Goldfish (egm: fresh-context design review, docs-vs-code drift) | 2, 9 | `/plugin marketplace add google/elephant-goldfish-model` then `/plugin install egm@egm` |
+| unslop-anything (finds and fixes UI that looks AI-generated, on web and mobile) | 3, 6 | `/plugin marketplace add erkamyaman/unslop-anything` then `/plugin install unslop-anything@unslop-anything` |
+| TokenEconomizer (background cost control: repository facts, unused-tool proposals, stuck-turn guard) | All | `/plugin marketplace add microsoft/TokenEconomizer` then `/plugin install tokeneconomizer@tokeneconomizer`, then `/tokeneconomizer:config set toolprune=propose` |
+| Orca (optional desktop app: run several agents, such as Claude Code and Codex, in parallel git worktrees) | 5 | Download from orca.dev (the user installs it). Each worktree still ends in one pull request with the dual review and your yes |
 | claudex-loop (readiness review of the plan; Codex inspection of every pull request) | 2, 5 | `/plugin marketplace add chaseai-yt/claudex-loop` then `/plugin install claudex-loop@claudex-loop` (also needs the Codex CLI) |
 
 ## Fallbacks
 
 | Missing | Do instead |
 |:--|:--|
-| claudex-loop or Codex | `ecc:council` or `ecc:santa-loop` for the independent review |
+| claudex-loop or Codex | `egm:egm-review` (fresh-context reviewers), or `ecc:council` or `ecc:santa-loop`, labelled as a same-provider review |
+| claude-security | `ecc:security-review` and `ecc:security-scan` |
+| unslop-anything | `taste-skill` and `ecc:accessibility` |
 | taste-skill | `ecc:frontend-design-direction` alone, plus a strict "no generic AI look" self-check |
 | marketingskills | `ecc:seo`, `ecc:brand-voice`, `ecc:content-engine` and `ecc:market-research` |
 | claude-seo | `ecc:seo` and the marketingskills SEO skills |
@@ -56,6 +64,13 @@ These plugins connect to hosted services; each needs the user to sign in once (r
 | Supabase | Postgres via `ecc:postgres-patterns` and `ecc:database-migrations` |
 | PostHog or Sentry not wanted | Record an alternative (for example Plausible, GlitchTip, Better Stack) or N/A with a reason in stage 2's service applicability table; the stage 4 gate then checks that instead |
 | PostHog or Sentry wanted but not signed in yet | Add the SDKs with environment-variable placeholders; mark the check "blocked: sign-in needed" until the user signs in |
+
+## Considered and not used
+
+| Tool | Why not |
+|:--|:--|
+| claude-mem | It injects notes from earlier sessions into new ones. pro-build's memory is `BUILD-STATE.md` and `docs/company/` (in git, shared by every agent, reviewed at gates), plus ECC's session save and resume. Old injected notes can contradict the current state, and the extra note-taking agent adds cost. If a user installs it anyway, `BUILD-STATE.md` always wins |
+| A second orchestration plugin | pro-build already orchestrates the stages, ECC agents and claudex-loop. Orca is listed above as an optional desktop app for parallel worktrees, not as a plugin |
 
 ## Telemetry notes
 
