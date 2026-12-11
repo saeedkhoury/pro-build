@@ -44,6 +44,7 @@ Bugs are tracked all the time, and fixed through the same safe path as features.
 - In the daily AI watch report, if that layer is set up (`references/devops.md` §4): a ranked list of new and regressed bugs.
 - In the weekly review (stage 9), in full.
 - Any time with `/pro-build bugs`.
+- **Automatically, overnight**, if the **auto-fix loop** is on (`references/devops.md` §4): it runs steps 1–3 unattended and leaves **draft** pull requests for your review. You still merge each one.
 
 **1. Collect** from every source that applies: the error monitor (Sentry by default: new, regressed and high-volume issues; `sentry:sentry-debug-issue`), issues opened by the scheduled CI check, uptime incidents, mobile crash reports, support messages and user reports, store reviews, and SEO regressions from the weekly search-visibility check (stage 9).
 

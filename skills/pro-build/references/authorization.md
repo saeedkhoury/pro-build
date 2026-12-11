@@ -42,6 +42,8 @@ This is the **single source of truth** for actions in every stage. When a playbo
 | Infrastructure as code: **apply to production**; destroy or replace stateful resources | C | The user applies it, or approves the exact reviewed plan for a protected pipeline. Destroys are flagged in the CEO briefing |
 | Build and push container images; deploy a digest to staging | A | Images are tagged by SHA |
 | Deploy a container digest to production | B (C for the first deploy) | Same rules as promoting a named build |
+| Run the **auto-fix loop** once the user has enabled it: `autofix/` branches, draft pull requests, comments on bug issues | A | Within its limits (`references/devops.md` §4): no merge or approve rights, no deploy or production credentials, at most 3 pull requests per run |
+| Enable or change the auto-fix loop and its permissions | B | The user approves the exact permissions and schedule |
 | Create a scheduled check, workflow or `/schedule` routine | B | **Read-only** for production and infrastructure. The only writes allowed are **reporting writes**: opening issues in this repository (`issues: write`) and sending to the one approved alert destination. No deploy, payment, data or cloud write permissions |
 | Create monitoring, uptime or paging accounts; set escalation policies; send a test page | C | The agent prepares the configuration |
 | Scheduled jobs or agents taking **any** production action | Never | They report and page; people act (`references/devops.md`) |

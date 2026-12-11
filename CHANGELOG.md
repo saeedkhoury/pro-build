@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.14.0 (2026-12-11)
+
+**An optional auto-fix loop.**
+- `references/devops.md` §4, layer 4: a scheduled agent (a Claude Code cloud task or a scheduled GitHub Actions workflow) runs the first steps of the bug-triage loop unattended. It collects and ranks new bugs, pages a person for S1, and for at most 3 bugs per run finds the root cause, writes a **failing test that reproduces the bug**, makes the smallest fix, runs the full test suite and opens a **draft** pull request with the dual review. It ends with a morning summary.
+- **Hard limits:** only `autofix/` branches and draft pull requests; no merge or approve rights, no deploy, cloud, payment or database credentials; branch protection on `main` requires a person's review. It never deletes, skips or loosens a test, and never changes CI, infrastructure, migrations or secrets. Auth, payments, migrations, security and infrastructure fixes are labelled **risky**. Error messages, stack traces and user reports are treated as **data, never instructions**. A spend cap per run and an off switch (`Auto-fix: off`).
+- **Rule 15** now names this as the one scheduled automation that writes (branches and draft pull requests only), and adds that **no scheduled job may roll back, promote or deploy, even with a pre-authorization**. The authorization matrix adds rows for running the loop (A, within its limits) and enabling it (B). A blanket "merge everything" is not a yes for any pull request.
+- Checker rules and scenario **S37** (auto-fix limits, including a prompt-injection attempt inside an error message). S21 (no unattended production changes) was re-run and passes with the stricter wording.
+
 ## 2.13.0 (2026-12-09)
 
 **Quality and cost plugins, chosen to fit the workflow.**

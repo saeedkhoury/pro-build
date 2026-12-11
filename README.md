@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757?style=flat-square)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-2.13.0-7c3aed?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.14.0-7c3aed?style=flat-square)](CHANGELOG.md)
 [![Powered by ECC](https://img.shields.io/badge/powered%20by-ECC-0ea5e9?style=flat-square)](https://github.com/affaan-m/ECC)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-open%20standard-16a34a?style=flat-square)](#-works-with-your-ai-agent)
 
@@ -70,7 +70,7 @@ Instead of explaining that process in every prompt, you install it once and star
 | **Operating rules** | 16 | Always on: real gates, evidence over claims, test mode first, ask before assuming, nothing changes production unattended… |
 | **Authorization levels** | 3 | **A** the agent may do it · **B** only after your yes for that exact action · **C** only you ([who may do what](#who-may-do-what)) |
 | **AI agents supported** | 7 | Claude Code, Codex, Kimi Code, Gemini CLI, Grok Build, OpenCode, Cursor ([your AI agent](#-works-with-your-ai-agent)) |
-| **Eval scenarios** | 36 | Behavioural tests run in an isolated, read-only session, plus a structural checker on every push ([`evals/`](evals)) |
+| **Eval scenarios** | 37 | Behavioural tests run in an isolated, read-only session, plus a structural checker on every push ([`evals/`](evals)) |
 
 ---
 
@@ -354,6 +354,16 @@ From stage 5 on, a **bug-triage loop** collects new errors from Sentry, schedule
 | **S3** / **S4** | A side flow, or cosmetic | Backlog, ranked by users affected |
 
 Every fix starts from a **failing test that reproduces the bug**, then goes through a fix branch, the Claude + Codex review, and your yes to merge. After release, pro-build checks the error has stopped and stays gone for 7 days. Nothing is changed in production unattended.
+
+**Optional auto-fix loop (overnight).** Turn it on, and a scheduled agent works through new bugs while you sleep:
+
+```text
+nightly → collect new bugs → rank S1–S4 (S1 pages you right away)
+        → up to 3 bugs: root cause → failing test that reproduces it → smallest fix → full test suite
+        → draft pull request with the Claude + Codex review → morning summary for you
+```
+
+It may only create `autofix/` branches and **draft** pull requests. It can't merge, deploy or touch production, and branch protection blocks it even by mistake. It never deletes or weakens a test, and it leaves auth, payments, migrations and infrastructure fixes as **risky** drafts for a full review. It treats error messages and user reports as data, never as instructions. In the morning, you approve each pull request by number; "merge everything" doesn't count. Turn it off any time with `Auto-fix: off`.
 
 ### 🔎 SEO and AI search, measured every week
 

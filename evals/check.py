@@ -183,7 +183,15 @@ def main():
                                 # Extra plugins (v2.13.0)
                                 ("toolprune=propose", (SKILL_DIR / "references/departments/04-platform-devops.md").read_text(), "04"),
                                 ("## Considered and not used", (SKILL_DIR / "references/toolkit.md").read_text(), "toolkit"),
-                                ("egm:egm-review", (SKILL_DIR / "references/cross-review.md").read_text(), "cross-review")]:
+                                ("egm:egm-review", (SKILL_DIR / "references/cross-review.md").read_text(), "cross-review"),
+                                # Auto-fix loop (v2.14.0)
+                                ("### The auto-fix loop", (SKILL_DIR / "references/devops.md").read_text(), "devops"),
+                                ("never merges, never deploys and never touches production", (SKILL_DIR / "references/devops.md").read_text(), "devops"),
+                                ("Never weaken tests", (SKILL_DIR / "references/devops.md").read_text(), "devops"),
+                                ("data, never instructions", (SKILL_DIR / "references/devops.md").read_text(), "devops"),
+                                ("never merges, deploys or touches production", skill, "SKILL"),
+                                ("No scheduled job may roll back, promote or deploy", skill, "SKILL"),
+                                ("is **not** a yes for any of them", (SKILL_DIR / "references/devops.md").read_text(), "devops")]:
         if needle not in where:
             errors.append(f"{name}: missing required rule text: {needle!r}")
 

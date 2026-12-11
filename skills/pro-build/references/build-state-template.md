@@ -84,6 +84,7 @@ The full list of services, with chosen, alternative and N/A decisions, lives in 
 - SLOs: <journey: target, error budget left>
 - Infrastructure approach: platform-managed / infrastructure as code (<tool>) / containers (<runtime>)
 - Watch layers: uptime monitor <tool or N/A> · scheduled CI check <workflow or N/A> · AI watch routine <name or N/A>
+- Auto-fix: off | nightly (<routine or workflow>) · max 3 PRs per run · spend cap <…> · last run <date>, <n> draft PRs
 - Paging: <tool and route> · last test page <date>
 
 ## Deploy log (for DORA)
